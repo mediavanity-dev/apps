@@ -109,7 +109,7 @@ ${apps.map(([k, when, name, id, what, dev, help]) => `<article id="${k}"><img sr
 </body>
 </html>
 `; };
-const from = { alchemy: 'LIVE_Alchemy', singing: 'LIVE_SingingKey', analyzer: 'LIVE_ChordProgressionAnalyzer', guitar: 'DEV_GuitarProgressions', scale: 'DEV_ScaleReference', changes: 'LIVE_ChordChanges', standards: 'LIVE_Standards', geographer: 'WEB_DailyGeographer', earthracer: 'LIVE_EarthRacer', openearth: 'LIVE_OpenWorld' };
+const from = { alchemy: 'LIVE_Alchemy', singing: 'LIVE_SingingKey', analyzer: 'LIVE_ChordProgressionAnalyzer', guitar: 'LIVE_GuitarProgressions', scale: 'LIVE_ScaleReference', changes: 'LIVE_ChordChanges', standards: 'LIVE_Standards', geographer: 'WEB_DailyGeographer', earthracer: 'LIVE_EarthRacer', openearth: 'LIVE_OpenWorld' };
 (async () => {
   const data = {};
   for (const [k, f] of Object.entries(from)) { const b = await sharp(path.join(__dirname, '..', f, 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png')).resize(180, 180).jpeg({ quality: 88 }).toBuffer(); fs.writeFileSync(path.join(__dirname, 'assets', k + '.jpg'), b); data[k] = 'data:image/jpeg;base64,' + b.toString('base64'); }
